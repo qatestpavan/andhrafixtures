@@ -27,7 +27,7 @@ type MatchDetails struct {
 	GroundID            int    `json:"ground_id,string"`
 }
 
-type PlayerStats struct {
+type PlayerBatStats struct {
 	BallsFaced    string `json:"balls_faced"`
 	PlayerID      string `json:"player_id"`
 	Batted        string `json:"batted"`
@@ -37,6 +37,16 @@ type PlayerStats struct {
 	Runs          string `json:"runs"`
 }
 
+type PlayerBowlStats struct {
+	BallsBowled string `json:"balls"`
+	PlayerID    string `json:"player_id"`
+	Economy     string `json:"bowling_economy_rate"`
+	Overs       string `json:"overs"`
+	Wickets     string `json:"wickets"`
+	Sixes       string `json:"sixes"`
+	Runs        string `json:"runs"`
+}
+
 type BattingStats struct {
 }
 
@@ -44,12 +54,13 @@ type BowlingStats struct {
 }
 
 type InningStats struct {
-	BallsBownled string        `json:"balls_bowled"`
-	BallsLimits  string        `json:"ball_limit"`
-	BallsLeft    string        `json:"balls_remaining"`
-	Batting      []PlayerStats `json:"batting"`
-	Runs         string        `json:"runs"`
-	Wickets      string        `json:"wickets"`
+	BallsBownled string            `json:"balls_bowled"`
+	BallsLimits  string            `json:"ball_limit"`
+	BallsLeft    string            `json:"balls_remaining"`
+	Batting      []PlayerBatStats  `json:"batting"`
+	Bowling      []PlayerBowlStats `json:"bowling"`
+	Runs         string            `json:"runs"`
+	Wickets      string            `json:"wickets"`
 }
 
 type InningsDetails struct {
@@ -59,10 +70,12 @@ type InningsDetails struct {
 type Result struct {
 	Match   MatchDetails  `json:"match"`
 	Innings []InningStats `json:"innings"`
+	Teams   []Team        `json:"team"`
 }
 
 func (i *InningStats) String() string {
 	var inn strings.Builder
+	//var teams map[string]string
 	inn.Grow(2048)
 
 	fmt.Fprintf(&inn, "%s : %s \t %s : %s \t %s : %s \t\n", "BallsBowled", i.BallsBownled, "Runs", i.Runs, "Wickets", i.Wickets)
@@ -70,7 +83,7 @@ func (i *InningStats) String() string {
 	inn.WriteString("┌──────────────────┬──────────────────┬─────────────┬─────────────┬──────────┐\n")
 
 	fmt.Fprintf(&inn, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
-		"Player ID", "Balls Faced", "Fours", "Sixes", "Runs")
+		"PlayerName", "Balls Faced", "Fours", "Sixes", "Runs")
 
 	for _, j := range i.Batting {
 		inn.WriteString("├──────────────────┼──────────────────┼─────────────┼─────────────┼──────────┤\n")
@@ -80,4 +93,54 @@ func (i *InningStats) String() string {
 	inn.WriteString("└──────────────────┴──────────────────┴─────────────┴─────────────┴──────────┘\n")
 
 	return inn.String()
+}
+
+
+func (s *Result) String() string {
+	//var i = &s.Innings[0]
+	p := make(map[string]string)
+	var inn strings.Builder
+	//var teams map[string]string
+
+	for _, player := range s.Teams[0].Players {
+		p[player.PlayerID] = player.MatchName
+	}
+
+	for _, player := range s.Teams[1].Players {
+		p[player.PlayerID] = player.MatchName
+	}
+
+	inn.Grow(2048)
+
+	for k, i := range s.Innings {
+
+		fmt.Fprintf(&inn, "Team: %s\t%s : %s\t%s : %s\t%s : %s\t\n", s.Teams[k%2].Name, "BallsBowled", i.BallsBownled, "Runs", i.Runs, "Wickets", i.Wickets)
+		inn.WriteString("Batting:\n")
+		inn.WriteString("┌──────────────────┬──────────────────┬─────────────┬─────────────┬──────────┐\n")
+
+		fmt.Fprintf(&inn, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
+			"PlayerName", "Balls Faced", "Fours", "Sixes", "Runs")
+
+		for _, j := range i.Batting {
+			inn.WriteString("├──────────────────┼──────────────────┼─────────────┼─────────────┼──────────┤\n")
+
+			fmt.Fprintf(&inn, "│%-18.18s│%-18.18s│%-13.13s│%-13.13s│%-10.10s│\n", p[j.PlayerID], j.BallsFaced, j.Fours, j.Sixes, j.Runs)
+		}
+		inn.WriteString("└──────────────────┴──────────────────┴─────────────┴─────────────┴──────────┘\n")
+		inn.WriteString("Bowling\n")
+		inn.WriteString("┌──────────────────┬──────────────────┬─────────────┬─────────────┬──────────┐\n")
+
+		fmt.Fprintf(&inn, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
+			"PlayerName", "Balls Bowled", "Overs", "Wickets", "Economy")
+
+		for _, j := range i.Bowling {
+			inn.WriteString("├──────────────────┼──────────────────┼─────────────┼─────────────┼──────────┤\n")
+
+			fmt.Fprintf(&inn, "│%-18.18s│%-18.18s│%-13.13s│%-13.13s│%-10.10s│\n", p[j.PlayerID], j.BallsBowled, j.Overs, j.Wickets, j.Economy)
+		}
+		inn.WriteString("└──────────────────┴──────────────────┴─────────────┴─────────────┴──────────┘\n")
+	}
+	//fmt.Printf("The values are :\n------------------\n%#v\n",p)
+	return inn.String()
+
 }

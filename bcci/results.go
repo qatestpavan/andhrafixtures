@@ -15,7 +15,7 @@ type Scorecard struct {
 func (s *Scorecard) String() string {
 	var scoreString strings.Builder
 	scoreString.Grow(2048)
-	fmt.Fprintf(&scoreString,"Scorecard:\n%s\n%s\n", &s.Match,&s.Teams)
+	fmt.Fprintf(&scoreString, "Scorecard:\n%s\n%s\n", &s.Match, &s.Teams)
 
 	return scoreString.String()
 }

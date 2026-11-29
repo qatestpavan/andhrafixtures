@@ -46,25 +46,25 @@ func (p *Player) String() string {
 	return playerTable.String()
 }
 
+/*
+	func (p *Player) String() string {
+		var playerTable strings.Builder
+		playerTable.Grow(2048)
 
-func (p *Player) String() string {
-	var playerTable strings.Builder
-	playerTable.Grow(2048)
+		playerTable.WriteString("┌──────────────────┬──────────────────┬───────────────────────────┬──────────┐\n")
 
-	playerTable.WriteString("┌──────────────────┬──────────────────┬───────────────────────────┬──────────┐\n")
+		fmt.Fprintf(&playerTable, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-27.27s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
+			"Name", "Gender", "BattingType", "BattingHand")
 
-	fmt.Fprintf(&playerTable, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-27.27s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
-		"Name", "Gender", "BattingType", "BattingHand")
+		//playerTable.WriteString("├──────────────────┼──────────────────┼───────────────────────────┼──────────┤\n")
+		fmt.Fprintf(&playerTable, "│%-18.18s│%-18.18s│%-27.27s│%-10.10s│\n", p.Name, p.Gender, p.BattingType, p.BattingHand)
 
-	//playerTable.WriteString("├──────────────────┼──────────────────┼───────────────────────────┼──────────┤\n")
-	fmt.Fprintf(&playerTable, "│%-18.18s│%-18.18s│%-27.27s│%-10.10s│\n", p.Name, p.Gender, p.BattingType, p.BattingHand)
+		playerTable.WriteString("└──────────────────┴──────────────────┴───────────────────────────┴──────────┘\n")
 
-	playerTable.WriteString("└──────────────────┴──────────────────┴───────────────────────────┴──────────┘\n")
-
-	//fmt.Printf("%#v\n", fr.PageData)
-	return playerTable.String()
-}
-
+		//fmt.Printf("%#v\n", fr.PageData)
+		return playerTable.String()
+	}
+*/
 type PlayerStats1 struct {
 	PlayerID        int
 	BowlerPlayerID  int

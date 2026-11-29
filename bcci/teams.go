@@ -17,9 +17,9 @@ type Team struct {
 func (t *Team) String() string {
 	var teamString strings.Builder
 	teamString.Grow(1024)
-	fmt.Fprintf(&teamString,"%s \n ", t.Name)
+	fmt.Fprintf(&teamString, "%s \n ", t.Name)
 	for _, j := range t.Players {
-		fmt.Fprintf(&teamString,"%s\n", j)
+		fmt.Fprintf(&teamString, "%s\n", j)
 	}
 	return teamString.String()
 }
