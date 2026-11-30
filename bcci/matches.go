@@ -95,7 +95,6 @@ func (i *InningStats) String() string {
 	return inn.String()
 }
 
-
 func (s *Result) String() string {
 	//var i = &s.Innings[0]
 	p := make(map[string]string)
@@ -143,4 +142,140 @@ func (s *Result) String() string {
 	//fmt.Printf("The values are :\n------------------\n%#v\n",p)
 	return inn.String()
 
+}
+
+/*
+func (r *Result) ToRecords() [][]string {
+	var BattingHeaders []string = []string{"PlayerName", "Balls Faced", "Fours", "Sixes", "Runs"}
+	var BowlingHeaders []string = []string{"PlayerName", "Balls Bowled", "Overs", "Wickets", "Economy"}
+	var TeamBanner []string = []string{"Team","BallsBowled","Runs","Wickets"}
+	p := make(map[string]string)
+	var records [][]string
+	var inn strings.Builder
+	//var teams map[string]string
+
+	for _, player := range r.Teams[0].Players {
+		p[player.PlayerID] = player.MatchName
+	}
+
+	for _, player := range r.Teams[1].Players {
+		p[player.PlayerID] = player.MatchName
+	}
+
+	for k, i := range r.Innings {
+		var record []string
+		record = append(record, r.Teams[k%2].Name)
+		records = append(records,record)
+		records = append(records,TeamBanner)
+		record =
+
+		fmt.Fprintf(&inn, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
+			"PlayerName", "Balls Faced", "Fours", "Sixes", "Runs")
+
+		for _, j := range i.Batting {
+			inn.WriteString("├──────────────────┼──────────────────┼─────────────┼─────────────┼──────────┤\n")
+
+			fmt.Fprintf(&inn, "│%-18.18s│%-18.18s│%-13.13s│%-13.13s│%-10.10s│\n", p[j.PlayerID], j.BallsFaced, j.Fours, j.Sixes, j.Runs)
+		}
+		inn.WriteString("└──────────────────┴──────────────────┴─────────────┴─────────────┴──────────┘\n")
+		inn.WriteString("Bowling\n")
+		inn.WriteString("┌──────────────────┬──────────────────┬─────────────┬─────────────┬──────────┐\n")
+
+		fmt.Fprintf(&inn, "│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-18.18s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-13.13s\033[0m│\033[38;5;45m%-10.10s\033[0m│\n",
+			"PlayerName", "Balls Bowled", "Overs", "Wickets", "Economy")
+
+		for _, j := range i.Bowling {
+			inn.WriteString("├──────────────────┼──────────────────┼─────────────┼─────────────┼──────────┤\n")
+
+			fmt.Fprintf(&inn, "│%-18.18s│%-18.18s│%-13.13s│%-13.13s│%-10.10s│\n", p[j.PlayerID], j.BallsBowled, j.Overs, j.Wickets, j.Economy)
+		}
+		inn.WriteString("└──────────────────┴──────────────────┴─────────────┴─────────────┴──────────┘\n")
+	}
+	//fmt.Printf("The values are :\n------------------\n%#v\n",p)
+	return records
+
+}
+*/
+
+func (s *Result) ToRecords() [][]string {
+	p := make(map[string]string)
+
+	for _, player := range s.Teams[0].Players {
+		p[player.PlayerID] = player.MatchName
+	}
+	for _, player := range s.Teams[1].Players {
+		p[player.PlayerID] = player.MatchName
+	}
+
+	var records [][]string
+
+	for k, i := range s.Innings {
+		teamName := s.Teams[k%2].Name
+
+		// Innings summary record
+		records = append(records, []string{
+			teamName,
+		})
+
+		records = append(records, []string{
+			"BallsBowled",
+			"Runs",
+			"Wickets",
+		})
+
+		records = append(records, []string{
+			i.BallsBownled,
+			i.Runs,
+			i.Wickets,
+		})
+
+		records = append(records, []string{})
+
+		// Batting section & header
+		records = append(records, []string{"Batting"})
+
+		records = append(records, []string{})
+
+		records = append(records, []string{
+			"PlayerName", "Balls Faced", "Fours", "Sixes", "Runs",
+		})
+
+		for _, j := range i.Batting {
+			records = append(records, []string{
+				p[j.PlayerID],
+				j.BallsFaced,
+				j.Fours,
+				j.Sixes,
+				j.Runs,
+			})
+		}
+
+		records = append(records, []string{})
+
+		// Bowling section & header
+		records = append(records, []string{"Bowling"})
+
+		records = append(records, []string{})
+
+		records = append(records, []string{
+			"PlayerName", "Balls Bowled", "Overs", "Wickets", "Economy",
+		})
+
+		for _, j := range i.Bowling {
+			records = append(records, []string{
+				p[j.PlayerID],
+				j.BallsBowled,
+				j.Overs,
+				j.Wickets,
+				j.Economy,
+			})
+		}
+
+		records = append(records, []string{})
+		records = append(records, []string{})
+		records = append(records, []string{})
+
+	}
+
+	return records
 }
