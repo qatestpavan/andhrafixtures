@@ -1,7 +1,9 @@
 package main
 
-import "net/url"
-
+import (
+	"net/url"
+	"strings"
+)
 func URLBuilder(base_url string, date string, team_id []string) string {
 	//Builds URL based on the given date string and team_id list for querying
 	//Gets the raw_url and extracts the queries, adds the arguments
@@ -47,4 +49,14 @@ func URLbuilder(baseURL string, querystring string, query []string) string {
 	u.RawQuery = queries.Encode()
 
 	return u.String()
+}
+
+func ScorecardURL(matchid string) string {
+	var scorecardURL strings.Builder
+
+	scorecardURL.WriteString("https://stats.bcci.tv/match/")
+	scorecardURL.WriteString(matchid)
+	scorecardURL.WriteString("/scorecard")
+
+	return ScorecardURL
 }
