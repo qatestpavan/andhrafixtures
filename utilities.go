@@ -4,6 +4,7 @@ import (
 	"net/url"
 	"strings"
 )
+
 func URLBuilder(base_url string, date string, team_id []string) string {
 	//Builds URL based on the given date string and team_id list for querying
 	//Gets the raw_url and extracts the queries, adds the arguments
@@ -59,4 +60,33 @@ func ScorecardURL(matchid string) string {
 	scorecardURL.WriteString("/scorecard")
 
 	return ScorecardURL
+}
+
+func GetResults(matchid string) {
+	var r bcci.Result
+
+	//h, err := http.Get("https://stats.bcci.tv/match/237203/scorecard")
+	//h, err := http.Get("https://stats.bcci.tv/match/240586/scorecard")
+	//h, err := http.Get("https://stats.bcci.tv/match/241706/scorecard")
+	h, err := http.Get("https://stats.bcci.tv/match/240612/scorecard")
+	if err != nil {
+		panic(err)
+	}
+	defer h.Body.Close()
+	json.NewDecoder(h.Body).Decode(&r)
+	fmt.Printf("%s\n", &r)
+
+	file, err := os.Create(matchid+".csv")
+	if err != nil {
+		panic(err)
+	}
+
+	writer := csv.NewWriter(file)
+	//writer := csv.NewWriter(os.Stdout) //To test the data written to file
+	defer writer.Flush()
+
+	err = writer.WriteAll(r.ToRecords())
+	if err != nil {
+		panic(err)
+	}
 }
