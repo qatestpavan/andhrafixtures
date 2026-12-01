@@ -35,6 +35,7 @@ type PlayerBatStats struct {
 	Fours         string `json:"fours"`
 	Sixes         string `json:"sixes"`
 	Runs          string `json:"runs"`
+	StrikeRate    string `json:"strike_rate"`
 }
 
 type PlayerBowlStats struct {
@@ -45,6 +46,10 @@ type PlayerBowlStats struct {
 	Wickets     string `json:"wickets"`
 	Sixes       string `json:"sixes"`
 	Runs        string `json:"runs"`
+	Dots        string `json:"dots"`
+	Wides       string `json:"wides"`
+	Noballs     string `json:"noballs"`
+	Maidens     string `json:"maidens"`
 }
 
 type BattingStats struct {
@@ -209,13 +214,9 @@ func (s *Result) ToRecords() [][]string {
 
 	var records [][]string
 
-	for k, i := range s.Innings {
-		teamName := s.Teams[k%2].Name
-
-		// Innings summary record
-		records = append(records, []string{
-			teamName,
-		})
+	for _, i := range s.Innings {
+		//records = append(records, []string {string(k)+" innings"})
+		records = append(records, []string{})
 
 		records = append(records, []string{
 			"BallsBowled",
@@ -237,16 +238,17 @@ func (s *Result) ToRecords() [][]string {
 		records = append(records, []string{})
 
 		records = append(records, []string{
-			"PlayerName", "Balls Faced", "Fours", "Sixes", "Runs",
+			"PlayerName", "Runs", "Balls Faced", "Fours", "Sixes", "Strike Rate",
 		})
 
 		for _, j := range i.Batting {
 			records = append(records, []string{
 				p[j.PlayerID],
+				j.Runs,
 				j.BallsFaced,
 				j.Fours,
 				j.Sixes,
-				j.Runs,
+				j.StrikeRate,
 			})
 		}
 
@@ -258,16 +260,19 @@ func (s *Result) ToRecords() [][]string {
 		records = append(records, []string{})
 
 		records = append(records, []string{
-			"PlayerName", "Balls Bowled", "Overs", "Wickets", "Economy",
+			"PlayerName", "Overs", "Maidens", "Runs Conceded", "Wickets", "Economy", "Balls Bowled", "Wides", "Noballs",
 		})
 
 		for _, j := range i.Bowling {
 			records = append(records, []string{
 				p[j.PlayerID],
-				j.BallsBowled,
 				j.Overs,
+				j.Maidens,
 				j.Wickets,
 				j.Economy,
+				j.BallsBowled,
+				j.Wides,
+				j.Noballs,
 			})
 		}
 
