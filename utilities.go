@@ -1,8 +1,15 @@
 package main
 
 import (
+	"encoding/csv"
+	"encoding/json"
+	"fmt"
+	"net/http"
 	"net/url"
+	"os"
 	"strings"
+
+	"andhrafixtures/bcci"
 )
 
 func URLBuilder(base_url string, date string, team_id []string) string {
@@ -59,7 +66,7 @@ func ScorecardURL(matchid string) string {
 	scorecardURL.WriteString(matchid)
 	scorecardURL.WriteString("/scorecard")
 
-	return ScorecardURL
+	return scorecardURL.String()
 }
 
 func GetResults(matchid string) {
@@ -77,7 +84,7 @@ func GetResults(matchid string) {
 	json.NewDecoder(h.Body).Decode(&r)
 	fmt.Printf("%s\n", &r)
 
-	file, err := os.Create(matchid+".csv")
+	file, err := os.Create(matchid + ".csv")
 	if err != nil {
 		panic(err)
 	}
