@@ -24,6 +24,7 @@ var teamsAndhra bool
 var teamArgs string
 var dateArg string
 var outputName string
+var resultArg string
 
 func main() {
 	var d bcci.FixtureResponse
@@ -35,6 +36,7 @@ func main() {
 	flag.StringVar(&teamArgs, "t", "", "eg: -t: comma seperated team ids list, Get the data fixtures for the data list")
 	flag.StringVar(&dateArg, "d", "", "eg: -d 2026-11-23: gets the fixture data for the given date , use same format as example")
 	flag.StringVar(&outputName, "o", "andhrafixtures.csv", "eg: -o file.csv,  on -o you can override the file name")
+	flag.StringVar(&resultArg, "r", "", "Match_Id for getting the match results")
 	flag.Parse()
 
 	if nowArg {
@@ -54,6 +56,11 @@ func main() {
 	dateArg = strings.Trim(dateArg, " ")
 	if dateArg != "" {
 		date = strings.Split(dateArg, ",")
+	}
+
+	if resultArg != "" {
+		GetResults(resultArg)
+		return
 	}
 
 	//	var test_url string = URLBuilder(bcci.BaseFixtureURL, date, teams)

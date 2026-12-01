@@ -28,7 +28,7 @@ func maina() {
 	fmt.Printf("%s\n", &s)
 }
 
-func main() {
+func mainb() {
 	var r bcci.Result
 
 	//h, err := http.Get("https://stats.bcci.tv/match/237203/scorecard")
