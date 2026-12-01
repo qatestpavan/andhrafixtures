@@ -45,7 +45,7 @@ type PlayerBowlStats struct {
 	Overs       string `json:"overs"`
 	Wickets     string `json:"wickets"`
 	Sixes       string `json:"sixes"`
-	Runs        string `json:"runs"`
+	Runs        string `json:"conceded"`
 	Dots        string `json:"dots"`
 	Wides       string `json:"wides"`
 	Noballs     string `json:"noballs"`
@@ -268,6 +268,7 @@ func (s *Result) ToRecords() [][]string {
 				p[j.PlayerID],
 				j.Overs,
 				j.Maidens,
+				j.Runs,
 				j.Wickets,
 				j.Economy,
 				j.BallsBowled,
