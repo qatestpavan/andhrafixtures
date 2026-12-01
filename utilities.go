@@ -58,5 +58,5 @@ func ScorecardURL(matchid string) string {
 	scorecardURL.WriteString(matchid)
 	scorecardURL.WriteString("/scorecard")
 
-	return ScorecardURL
+	return ScorecardURL.String()
 }
