@@ -68,7 +68,8 @@ func GetResults(matchid string) {
 	//h, err := http.Get("https://stats.bcci.tv/match/237203/scorecard")
 	//h, err := http.Get("https://stats.bcci.tv/match/240586/scorecard")
 	//h, err := http.Get("https://stats.bcci.tv/match/241706/scorecard")
-	h, err := http.Get("https://stats.bcci.tv/match/240612/scorecard")
+	var url string = ScorecardURL(matchid)
+	h, err := http.Get(url)
 	if err != nil {
 		panic(err)
 	}
